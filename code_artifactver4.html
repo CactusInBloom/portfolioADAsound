@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Архипова Дарья — Звукорежиссёр, саунд-дизайнер, аранжировщик</title>
+
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Современные читаемые шрифты Manrope, Inter и JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Manrope"', '"Inter"', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            mossOuter: '#5b6148',
+            charcoalShell: '#1b1c18',
+            cardSurface: '#242620',
+            cardElevated: '#2c2f27',
+            subtleBorder: '#34372f',
+            warmSand: '#eae3d2',
+            mutedStone: '#a39f93',
+            terracotta: '#c8724b',
+            terracottaHover: '#d67f58',
+            sageAccent: '#627057',
+            sageHover: '#708064',
+            sandBtn: '#e3d7be',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ДИЗАЙН-ТОКЕНЫ УТВЕРЖДЁННОЙ ЗЕМНОЙ ПАЛИТРЫ
+       ========================================================================== */
+    :root {
+      --bg-outer: #5b6148;
+      --bg-shell: #1b1c18;
+      --bg-card: #242620;
+      --bg-card-hover: #2c2f27;
+      --border-subtle: #34372f;
+      --text-primary: #eae3d2;
+      --text-secondary: #a39f93;
+      --accent-terracotta: #c8724b;
+      --accent-sage: #627057;
+      --accent-sand: #e3d7be;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Manrope', 'Inter', sans-serif;
+    }
+
+    .font-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Анимация звуковой волны при проигрывании */
+    @keyframes waveMotion {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+
+    .wave-bar {
+      transform-origin: center;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .is-playing .wave-bar {
+      animation: waveMotion 0.76s ease-in-out infinite;
+    }
+    .is-playing .wave-bar:nth-child(2n) { animation-duration: 0.56s; animation-delay: 0.1s; }
+    .is-playing .wave-bar:nth-child(3n) { animation-duration: 0.9s; animation-delay: 0.2s; }
+    .is-playing .wave-bar:nth-child(4n) { animation-duration: 0.64s; animation-delay: 0.06s; }
+
+    /* Живая реакция карточки на воспроизведение */
+    @keyframes activeTrackPulse {
+      0%, 100% {
+        box-shadow: 0 10px 28px rgba(200, 114, 75, 0.16), 0 0 0 1px rgba(200, 114, 75, 0.65);
+      }
+      50% {
+        box-shadow: 0 14px 36px rgba(200, 114, 75, 0.30), 0 0 0 1px rgba(200, 114, 75, 0.95);
+      }
+    }
+
+    .is-active-track {
+      border-color: #c8724b !important;
+      animation: activeTrackPulse 2.3s ease-in-out infinite;
+    }
+
+    /* Тактильный отклик для карточек и кнопок */
+    .tactile-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+    }
+    .tactile-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .tactile-btn {
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tactile-btn:hover {
+      transform: translateY(-1.5px);
+    }
+    .tactile-btn:active {
+      transform: scale(0.975);
+    }
+
+    /* Плавное появление элементов при скролле */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ползунки в стиле земной палитры */
+    input[type="range"].earth-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #34372f;
+      height: 5px;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].earth-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #c8724b;
+      border: 2px solid #1b1c18;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].earth-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Скроллбар */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #1b1c18; }
+    ::-webkit-scrollbar-thumb { background: #34372f; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #627057; }
+
+    /* Модальное окно */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.22s ease;
+    }
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Закреплённый нижний мини-плеер */
+    .sticky-bar {
+      transform: translateY(115%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sticky-bar.visible {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="py-4 sm:py-8 px-3 sm:px-6 pb-24">
+
+  <!-- ==========================================================================
+       ГЛАВНАЯ ОБОЛОЧКА САЙТА НА ОЛИВКОВО-МШИСТОМ ФОНЕ
+       ========================================================================== -->
+  <div class="max-w-6xl mx-auto bg-charcoalShell rounded-[28px] border border-subtleBorder shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden">
+
+    <!-- 1. ЗАКРЕПЛЁННАЯ ВЕРХНЯЯ ШАПКА -->
+    <header class="sticky top-0 z-30 bg-charcoalShell/95 backdrop-blur-md border-b border-subtleBorder px-5 sm:px-10 py-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a href="#" class="flex items-center gap-2.5 group">
+          <span class="w-2.5 h-2.5 rounded-full bg-terracotta inline-block"></span>
+          <span class="font-heading font-extrabold text-sm tracking-wider uppercase text-warmSand group-hover:text-terracotta transition-colors">
+            ДА // ЗВУК
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm text-mutedStone">
+          <a href="#works" class="hover:text-warmSand transition-colors">Работы</a>
+          <a href="#directions" class="hover:text-warmSand transition-colors">Направления</a>
+          <a href="#daw-ai" class="hover:text-warmSand transition-colors">DAW и ИИ</a>
+          <a href="#education" class="hover:text-warmSand transition-colors">Образование</a>
+          <a href="#contacts" class="hover:text-warmSand transition-colors">Контакты</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-xs text-mutedStone px-3 py-1.5 rounded-full bg-cardSurface border border-subtleBorder">
+            <span class="w-1.5 h-1.5 rounded-full bg-sageAccent"></span>
+            Санкт-Петербург
+          </span>
+          <a
+            href="https://t.me/cactusinbloom"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-1.5 rounded-full bg-sageAccent hover:bg-sageHover text-warmSand text-xs sm:text-sm font-semibold transition-colors"
+          >
+            @cactusinbloom ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==========================================================================
+         2. HERO-БЛОК (ДВУХКОЛОНОЧНЫЙ МАКЕТ С ПОРТРЕТОМ)
+         ========================================================================== -->
+    <section class="p-6 sm:p-10 lg:p-12 border-b border-subtleBorder">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Левая колонка: Имя, специализация, краткое био и две кнопки -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-3">
+            <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[54px] leading-[1.06] tracking-tight uppercase text-warmSand">
+              ДАРЬЯ<br />АРХИПОВА
+            </h1>
+            <p class="font-heading font-bold text-sm sm:text-base tracking-wide uppercase text-mutedStone">
+              ЗВУКОРЕЖИССЁР · САУНД-ДИЗАЙНЕР · АРАНЖИРОВКА
+            </p>
+          </div>
+
+          <p class="text-[15px] sm:text-base text-warmSand/85 leading-relaxed max-w-xl">
+            Работаю со звуком с 2020 года · 7 лет студийной записи · Санкт-Петербург · Выпускница СПбГУП (2026). Создаю акустические и электронные аранжировки, SFX и музыку, свожу треки, дубляж, синхронное и закадровое озвучивание.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href="https://disk.yandex.ru/d/4qZR1XQjPDDOmQ"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile-btn px-6 py-3 rounded-xl bg-sandBtn hover:bg-[#efe6d2] text-charcoalShell font-semibold text-sm sm:text-[15px] shadow-sm"
+            >
+              Яндекс.Диск Портфолио
+            </a>
+            <a
+              href="https://t.me/cactusinbloom"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile-btn px-6 py-3 rounded-xl bg-sageAccent hover:bg-sageHover text-warmSand font-semibold text-sm sm:text-[15px] shadow-sm"
+            >
+              Связаться (TG)
+            </a>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-mutedStone">
+            <span>• Удалённо / гибрид / на месте</span>
+            <span>• Самозанятость оформлена</span>
+            <span>• Английский (B2)</span>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Рамка для портрета (media/photo.png) с fallback -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-sm lg:max-w-none rounded-2xl p-2.5 bg-cardSurface border border-subtleBorder shadow-xl">
+            <div class="relative aspect-[4/4.6] w-full rounded-xl overflow-hidden bg-[#2b2a24]">
+              <img
+                id="portraitImg"
+                src="media/photo.png"
+                alt="Дарья Архипова — звукорежиссёр"
+                class="w-full h-full object-cover object-center transition-opacity duration-300"
+                onerror="handlePortraitError(this)"
+              />
+
+              <!-- Fallback-карточка, если файл media/photo.png ещё не положен в папку -->
+              <div
+                id="portraitFallback"
+                class="hidden absolute inset-0 flex flex-col items-center justify-between p-6 bg-gradient-to-b from-[#2f3129] via-[#242620] to-[#1b1c18] text-center"
+              >
+                <div class="w-full flex items-center justify-between text-[11px] font-tech uppercase tracking-wider text-mutedStone">
+                  <span>Студийный портрет</span>
+                  <span class="px-2 py-0.5 rounded-md bg-charcoalShell/90 border border-subtleBorder text-warmSand/80">media/photo.png</span>
+                </div>
+
+                <div class="my-auto flex flex-col items-center gap-3">
+                  <div class="w-20 h-20 rounded-full bg-mossOuter/25 border border-sageAccent/70 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-warmSand/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-6a9 9 0 0118 0v6" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z" />
+                    </svg>
+                  </div>
+                  <div class="space-y-1 max-w-xs">
+                    <p class="text-sm font-semibold text-warmSand">Место для вашей фотографии</p>
+                    <p class="text-xs text-mutedStone leading-relaxed">
+                      Положите фото в папку <code class="font-tech text-warmSand/90">media/photo.png</code> рядом с <code class="font-tech text-warmSand/90">index.html</code> — оно появится здесь автоматически.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="w-full pt-3 border-t border-subtleBorder flex items-center justify-between text-xs text-mutedStone">
+                  <span>Архипова Дарья</span>
+                  <span class="text-terracotta font-medium">Санкт-Петербург</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. ИЗБРАННЫЕ РАБОТЫ (19 УНИКАЛЬНЫХ РАБОТ БЕЗ ПОВТОРОВ)
+         ========================================================================== -->
+    <section id="works" class="p-6 sm:p-10 lg:p-12 border-b border-subtleBorder">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 reveal-on-scroll">
+        <div>
+          <span class="font-tech text-xs uppercase tracking-wider text-terracotta font-semibold">01 // Каталог работ</span>
+          <h2 class="font-heading font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-warmSand mt-1">
+            ИЗБРАННЫЕ РАБОТЫ
+          </h2>
+          <p class="text-sm text-mutedStone mt-1.5 max-w-2xl">
+            19 уникальных проектов: объединённые релизы «Аранжировка и сведение», отдельные аранжировки, сведение и 7 видеоработ (включая полнометражный дубляж, синхронное и закадровое озвучивание).
+          </p>
+        </div>
+
+        <div id="worksFilterBar" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Фильтр категорий работ">
+          <!-- Рендерится через JS -->
+        </div>
+      </div>
+
+      <div id="worksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Рендерится через JS -->
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. НАПРАВЛЕНИЯ И ОПЫТ РАБОТЫ (БЕЗ УПОМИНАНИЯ «НЕШИЗА PROJECT»)
+         ========================================================================== -->
+    <section id="directions" class="p-6 sm:p-10 lg:p-12 border-b border-subtleBorder">
+      <div class="mb-8 reveal-on-scroll">
+        <span class="font-tech text-xs uppercase tracking-wider text-terracotta font-semibold">02 // Студии и проекты</span>
+        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-warmSand mt-1">
+          НАПРАВЛЕНИЯ И ОПЫТ РАБОТЫ
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Last Hope -->
+        <article class="tactile-card reveal-on-scroll rounded-2xl p-6 bg-cardSurface border border-subtleBorder hover:border-sageAccent flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs mb-2">
+              <span class="font-tech px-2.5 py-1 rounded-full bg-terracotta/15 text-terracotta font-semibold">С июля 2026</span>
+              <a href="https://lasthope.studio" target="_blank" rel="noopener noreferrer" class="font-tech text-mutedStone hover:text-warmSand transition-colors">
+                lasthope.studio ↗
+              </a>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-warmSand">Last Hope</h3>
+            <p class="text-xs uppercase tracking-wider text-sageHover font-semibold mt-1">Звукорежиссёр</p>
+            <p class="mt-3 text-sm text-mutedStone leading-relaxed">
+              Создание SFX, написание и продакшн музыки, общее сведение звуковых сцен и проектов.
+            </p>
+          </div>
+        </article>
+
+        <!-- SHIZA Project -->
+        <article class="tactile-card reveal-on-scroll rounded-2xl p-6 bg-cardSurface border border-subtleBorder hover:border-sageAccent flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs mb-2">
+              <span class="font-tech px-2.5 py-1 rounded-full bg-terracotta/15 text-terracotta font-semibold">С марта 2024</span>
+              <a href="https://shizaproject.com" target="_blank" rel="noopener noreferrer" class="font-tech text-mutedStone hover:text-warmSand transition-colors">
+                shizaproject.com ↗
+              </a>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-warmSand">SHIZA Project</h3>
+            <p class="text-xs uppercase tracking-wider text-sageHover font-semibold mt-1">Звукооператор / звукорежиссёр</p>
+            <p class="mt-3 text-sm text-mutedStone leading-relaxed">
+              Сведение закадровой озвучки и дубляжа, чистка, динамическая обработка и мастеринг звука.
+            </p>
+          </div>
+        </article>
+
+        <!-- Гитарная студия №1 -->
+        <article class="tactile-card reveal-on-scroll rounded-2xl p-6 bg-cardSurface border border-subtleBorder hover:border-sageAccent flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs mb-2">
+              <span class="font-tech px-2.5 py-1 rounded-full bg-sageAccent/25 text-warmSand/90 font-semibold">С октября 2023</span>
+              <a href="https://guitar-studio.ru" target="_blank" rel="noopener noreferrer" class="font-tech text-mutedStone hover:text-warmSand transition-colors">
+                guitar-studio.ru ↗
+              </a>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-warmSand">Гитарная студия №1</h3>
+            <p class="text-xs uppercase tracking-wider text-sageHover font-semibold mt-1">Преподаватель по гитаре</p>
+            <p class="mt-3 text-sm text-mutedStone leading-relaxed">
+              Обучение учеников от 7 до 16 лет: ведение групповых занятий (до 6 человек) и индивидуальных онлайн-уроков.
+            </p>
+          </div>
+        </article>
+
+        <!-- Студийный продакшн и аранжировки -->
+        <article class="tactile-card reveal-on-scroll rounded-2xl p-6 bg-cardSurface border border-subtleBorder hover:border-sageAccent flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs mb-2">
+              <span class="font-tech px-2.5 py-1 rounded-full bg-sandBtn/15 text-sandBtn font-semibold">Студийная практика</span>
+              <span class="font-tech text-mutedStone">Под ключ</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-warmSand">Аранжировки, монтаж и продакшн</h3>
+            <p class="text-xs uppercase tracking-wider text-sageHover font-semibold mt-1">Аранжировщик / звукорежиссёр</p>
+            <p class="mt-3 text-sm text-mutedStone leading-relaxed">
+              Акустические и электронные аранжировки, монтаж инструментов и вокала, синхронное озвучивание, сведение подкастов, музыка на заказ.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. НАВЫКИ И ИНСТРУМЕНТЫ (DAW/МОНТАЖ И ОТДЕЛЬНЫЕ КАРТОЧКИ ИИ-ИНСТРУМЕНТОВ)
+         ========================================================================== -->
+    <section id="daw-ai" class="p-6 sm:p-10 lg:p-12 border-b border-subtleBorder space-y-10">
+      <div class="reveal-on-scroll">
+        <span class="font-tech text-xs uppercase tracking-wider text-terracotta font-semibold">03 // Технологический стек</span>
+        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-warmSand mt-1">
+          DAW, МОНТАЖ И ИИ-ИНСТРУМЕНТЫ
+        </h2>
+      </div>
+
+      <!-- Блок А: DAW и видеомонтаж -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2 text-xs font-tech uppercase tracking-wider text-sandBtn reveal-on-scroll">
+          <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+          <span>DAW и видеомонтаж</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="tactile-card reveal-on-scroll rounded-2xl p-5 bg-cardSurface border border-subtleBorder">
+            <span class="font-tech text-[11px] uppercase text-terracotta font-semibold">Основная DAW</span>
+            <h3 class="font-heading font-bold text-lg text-warmSand mt-1">Ableton Live</h3>
+            <p class="text-xs text-mutedStone mt-2 leading-relaxed">
+              Аранжировки, саунд-дизайн, работа с синтезом, сэмплами и сведением.
+            </p>
+          </div>
+
+          <div class="tactile-card reveal-on-scroll rounded-2xl p-5 bg-cardSurface border border-subtleBorder">
+            <span class="font-tech text-[11px] uppercase text-terracotta font-semibold">Основная DAW</span>
+            <h3 class="font-heading font-bold text-lg text-warmSand mt-1">Pro Tools</h3>
+            <p class="text-xs text-mutedStone mt-2 leading-relaxed">
+              Студийная запись, монтаж, дубляж, закадровое озвучивание и сведение.
+            </p>
+          </div>
+
+          <div class="tactile-card reveal-on-scroll rounded-2xl p-5 bg-cardSurface border border-subtleBorder">
+            <span class="font-tech text-[11px] uppercase text-sageHover font-semibold">Видеомонтаж</span>
+            <h3 class="font-heading font-bold text-lg text-warmSand mt-1">Adobe Premiere Pro</h3>
+            <p class="text-xs text-mutedStone mt-2 leading-relaxed">
+              Монтаж видеосценок, синхронизация реплик, SFX и музыкальных дорожек.
+            </p>
+          </div>
+
+          <div class="tactile-card reveal-on-scroll rounded-2xl p-5 bg-cardSurface border border-subtleBorder">
+            <span class="font-tech text-[11px] uppercase text-mutedStone font-semibold">Доп. DAW</span>
+            <h3 class="font-heading font-bold text-lg text-warmSand mt-1">Cubase</h3>
+            <p class="text-xs text-mutedStone mt-2 leading-relaxed">
+              MIDI-аранжировка, работа с виртуальными инструментами и трекингом.
+            </p>
+          </div>
+
+          <div class="tactile-card reveal-on-scroll rounded-2xl p-5 bg-cardSurface border border-subtleBorder">
+            <span class="font-tech text-[11px] uppercase text-mutedStone font-semibold">Доп. DAW</span>
+            <h3 class="font-heading font-bold text-lg text-warmSand mt-1">Reaper</h3>
+            <p class="text-xs text-mutedStone mt-2 leading-relaxed">
+              Быстрый монтаж дублей, редактирование и подготовка звуковых фрагментов.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Блок Б: ИИ-инструменты и реставрация звука (5 отдельных карточек) -->
+      <div class="space-y-4 pt-6 border-t border-subtleBorder">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 reveal-on-scroll">
+          <div class="flex items-center gap-2 text-xs font-tech uppercase tracking-wider text-sageHover">
+            <span class="w-2 h-2 rounded-full bg-sageAccent"></span>
+            <span>ИИ-инструменты и реставрация звука</span>
+          </div>
+          <span class="text-xs text-mutedStone">Генерация референсов, разделение на стемы и реставрация речи</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="tactile-card reveal-on-scroll rounded-2xl p-5 bg-cardSurface border border-subtleBorder">
+            <span class="font-tech text-[11px] text-terracotta font-semibold">AI // 01</span>
+            <h3 class="font-heading font-bold text-lg text-warmSand mt-1">Suno AI</h3>
+            <p class="text-xs text-mutedStone mt-2 leading-relaxed">
+              Поиск музыкальных референсов, стилистических набросков и идей перед студийной аранжировкой.
+            </p>
+          </div>
+
+          <div class="tactile-card reveal-on-scroll rounded-2xl p-5 bg-cardSurface border border-subtleBorder">
+            <span class="font-tech text-[11px] text-terracotta font-semibold">AI // 02</span>
+            <h3 class="font-heading font-bold text-lg text-warmSand mt-1">Fish Audio</h3>
+            <p class="text-xs text-mutedStone mt-2 leading-relaxed">
+              Голосовой синтез и проверка подач реплик при озвучивании и подготовке материалов.
+            </p>
+          </div>
+
+          <div class="tactile-card reveal-on-scroll rounded-2xl p-5 bg-cardSurface border border-subtleBorder">
+            <span class="font-tech text-[11px] text-sageHover font-semibold">AI // 03</span>
+            <h3 class="font-heading font-bold text-lg text-warmSand mt-1">UVR</h3>
+            <p class="text-xs text-mutedStone mt-2 leading-relaxed">
+              Ultimate Vocal Remover: разделение треков на стемы, выделение вокала и минусовок.
+            </p>
+          </div>
+
+          <div class="tactile-card reveal-on-scroll rounded-2xl p-5 bg-cardSurface border border-subtleBorder">
+            <span class="font-tech text-[11px] text-sandBtn font-semibold">RESTORATION // 04</span>
+            <h3 class="font-heading font-bold text-lg text-warmSand mt-1">iZotope RX</h3>
+            <p class="text-xs text-mutedStone mt-2 leading-relaxed">
+              Спектральная реставрация, удаление щелчков, гула, шумов и артефактов записи.
+            </p>
+          </div>
+
+          <div class="tactile-card reveal-on-scroll rounded-2xl p-5 bg-cardSurface border border-subtleBorder">
+            <span class="font-tech text-[11px] text-sandBtn font-semibold">AI SPEECH // 05</span>
+            <h3 class="font-heading font-bold text-lg text-warmSand mt-1">Adobe Enhance</h3>
+            <p class="text-xs text-mutedStone mt-2 leading-relaxed">
+              Нейросетевая очистка и восстановление разборчивости речи, подавление реверберации помещения.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. ОБРАЗОВАНИЕ И КОМПЕТЕНЦИИ
+         ========================================================================== -->
+    <section id="education" class="p-6 sm:p-10 lg:p-12 border-b border-subtleBorder">
+      <div class="mb-8 reveal-on-scroll">
+        <span class="font-tech text-xs uppercase tracking-wider text-terracotta font-semibold">04 // Профильная база</span>
+        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-warmSand mt-1">
+          ОБРАЗОВАНИЕ И НАВЫКИ
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="tactile-card reveal-on-scroll lg:col-span-5 rounded-2xl p-6 bg-cardSurface border border-subtleBorder flex flex-col justify-between gap-4">
+          <div>
+            <span class="font-tech text-xs uppercase text-sandBtn font-semibold">Высшее образование · Выпуск 2026</span>
+            <h3 class="font-heading font-bold text-xl text-warmSand mt-2 leading-snug">
+              Санкт-Петербургский гуманитарный университет профсоюзов (СПбГУП)
+            </h3>
+            <p class="mt-2 text-sm text-mutedStone">
+              Специальность: «Музыкальная звукорежиссура».
+            </p>
+          </div>
+          <div class="pt-4 border-t border-subtleBorder flex flex-wrap gap-4 text-xs text-mutedStone">
+            <span>• Работа со звуком с 2020 года</span>
+            <span>• 7 лет опыта студийной записи</span>
+          </div>
+        </div>
+
+        <div class="tactile-card reveal-on-scroll lg:col-span-7 rounded-2xl p-6 bg-cardSurface border border-subtleBorder flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div>
+              <span class="font-tech text-xs uppercase text-sageHover font-semibold">Hard Skills · Профессиональные навыки</span>
+              <div class="flex flex-wrap gap-2 mt-2.5">
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Звукорежиссура</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Акустические аранжировки</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Электронные аранжировки</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Монтаж инструментов и вокала</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Дубляж и закадровое озвучивание</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Синхронное озвучивание</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Сведение подкастов</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Музыка на заказ и SFX</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Студийная запись</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Концертная запись</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Гострайтинг</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Игра на музыкальных инструментах</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Теория музыки</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell border border-subtleBorder text-xs text-warmSand">Преподавание гитары (7–16 лет)</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-subtleBorder">
+              <span class="font-tech text-xs uppercase text-sandBtn font-semibold">Soft Skills · Личные качества</span>
+              <div class="flex flex-wrap gap-2 mt-2.5">
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell/80 border border-subtleBorder text-xs text-warmSand/90">Ответственность</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell/80 border border-subtleBorder text-xs text-warmSand/90">Аккуратность</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell/80 border border-subtleBorder text-xs text-warmSand/90">Исполнительность</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell/80 border border-subtleBorder text-xs text-warmSand/90">Работа в команде</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell/80 border border-subtleBorder text-xs text-warmSand/90">Лидерство</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell/80 border border-subtleBorder text-xs text-warmSand/90">Переговоры</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell/80 border border-subtleBorder text-xs text-warmSand/90">Эмпатия</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell/80 border border-subtleBorder text-xs text-warmSand/90">Обучаемость</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell/80 border border-subtleBorder text-xs text-warmSand/90">Адаптируемость</span>
+                <span class="px-3 py-1.5 rounded-lg bg-charcoalShell/80 border border-subtleBorder text-xs text-warmSand/90">Поиск информации</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. КОНТАКТЫ И АРХИВ ПОРТФОЛИО
+         ========================================================================== -->
+    <footer id="contacts" class="p-6 sm:p-10 lg:p-12 bg-[#161714]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 reveal-on-scroll">
+        <div>
+          <span class="font-tech text-xs uppercase tracking-wider text-terracotta font-semibold">05 // Связь</span>
+          <h2 class="font-heading font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-warmSand mt-1">
+            КОНТАКТЫ
+          </h2>
+          <p class="text-sm text-mutedStone mt-1">
+            Санкт-Петербург · Нажмите на карточку, чтобы скопировать контакт или перейти по ссылке
+          </p>
+        </div>
+
+        <a
+          href="https://disk.yandex.ru/d/4qZR1XQjPDDOmQ"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-btn px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaHover text-warmSand text-sm font-semibold inline-flex items-center gap-2 self-start sm:self-auto"
+        >
+          <span>Яндекс.Диск Портфолио</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Телефон -->
+        <button
+          type="button"
+          onclick="copyToClipboard('+7 (999) 236-41-80', 'Телефон скопирован')"
+          class="tactile-card tactile-btn rounded-2xl p-4 bg-cardSurface border border-subtleBorder hover:border-terracotta flex items-center justify-between gap-3 text-left cursor-pointer"
+        >
+          <div>
+            <div class="text-xs text-mutedStone">Телефон</div>
+            <div class="text-sm sm:text-base font-semibold text-warmSand mt-0.5">+7 (999) 236-41-80</div>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-charcoalShell border border-subtleBorder text-mutedStone text-xs font-medium shrink-0">Копировать</span>
+        </button>
+
+        <!-- Почта -->
+        <button
+          type="button"
+          onclick="copyToClipboard('ivanov3698@yandex.ru', 'Почта скопирована')"
+          class="tactile-card tactile-btn rounded-2xl p-4 bg-cardSurface border border-subtleBorder hover:border-terracotta flex items-center justify-between gap-3 text-left cursor-pointer"
+        >
+          <div class="min-w-0">
+            <div class="text-xs text-mutedStone">Электронная почта</div>
+            <div class="text-sm sm:text-base font-semibold text-warmSand mt-0.5 truncate">ivanov3698@yandex.ru</div>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-charcoalShell border border-subtleBorder text-mutedStone text-xs font-medium shrink-0">Копировать</span>
+        </button>
+
+        <!-- Telegram -->
+        <a
+          href="https://t.me/cactusinbloom"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-card rounded-2xl p-4 bg-cardSurface border border-subtleBorder hover:border-sageAccent flex items-center justify-between gap-3"
+        >
+          <div>
+            <div class="text-xs text-mutedStone">Telegram</div>
+            <div class="text-sm sm:text-base font-semibold text-warmSand mt-0.5">@cactusinbloom</div>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-sageAccent/25 text-warmSand text-xs font-medium">Написать ↗</span>
+        </a>
+
+        <!-- VK -->
+        <a
+          href="https://vk.com/kiokiogreen"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-card rounded-2xl p-4 bg-cardSurface border border-subtleBorder hover:border-sageAccent flex items-center justify-between gap-3"
+        >
+          <div>
+            <div class="text-xs text-mutedStone">ВКонтакте</div>
+            <div class="text-sm sm:text-base font-semibold text-warmSand mt-0.5">vk.com/kiokiogreen</div>
+          </div>
+          <span class="text-mutedStone text-sm">↗</span>
+        </a>
+
+        <!-- Instagram -->
+        <a
+          href="https://www.instagram.com/cinblooming/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-card rounded-2xl p-4 bg-cardSurface border border-subtleBorder hover:border-terracotta flex items-center justify-between gap-3"
+        >
+          <div>
+            <div class="text-xs text-mutedStone">Instagram</div>
+            <div class="text-sm sm:text-base font-semibold text-warmSand mt-0.5">@cinblooming</div>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-terracotta/20 text-terracotta text-xs font-medium">Открыть ↗</span>
+        </a>
+
+        <!-- Яндекс Диск -->
+        <a
+          href="https://disk.yandex.ru/d/4qZR1XQjPDDOmQ"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-card rounded-2xl p-4 bg-cardSurface border border-subtleBorder hover:border-sandBtn flex items-center justify-between gap-3"
+        >
+          <div class="min-w-0">
+            <div class="text-xs text-mutedStone">Архив на Яндекс.Диске</div>
+            <div class="text-sm sm:text-base font-semibold text-warmSand mt-0.5 truncate">disk.yandex.ru/d/4qZR1XQjPDDOmQ</div>
+          </div>
+          <span class="text-mutedStone text-sm shrink-0">↗</span>
+        </a>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-subtleBorder flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-mutedStone">
+        <span>© 2026 Архипова Дарья Александровна · Санкт-Петербург</span>
+        <span>ivanov3698@yandex.ru · @cactusinbloom</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       ЗАКРЕПЛЁННЫЙ НИЖНИЙ МИНИ-ПЛЕЕР
+       ========================================================================== -->
+  <div id="stickyPlayer" class="sticky-bar fixed bottom-0 inset-x-0 z-40 bg-cardSurface/95 backdrop-blur-md border-t border-subtleBorder shadow-2xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+
+      <div class="flex items-center gap-3.5 min-w-0 flex-1">
+        <button
+          id="stickyPlayBtn"
+          type="button"
+          aria-label="Воспроизвести или поставить на паузу"
+          class="w-10 h-10 rounded-xl bg-terracotta hover:bg-terracottaHover text-warmSand flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+        >
+          <span id="stickyPlayIcon" class="text-sm font-bold">❚❚</span>
+        </button>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="stickyBadge" class="font-tech text-[11px] uppercase px-2 py-0.5 rounded-md bg-charcoalShell border border-subtleBorder text-sageHover font-semibold">АУДИО</span>
+            <span id="stickyTitle" class="text-sm font-semibold text-warmSand truncate">Название работы</span>
+          </div>
+          <div id="stickySubtitle" class="font-tech text-xs text-mutedStone truncate mt-0.5">Путь к файлу</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto sm:flex-1 max-w-md order-3 sm:order-2">
+        <span id="stickyCurrentTime" class="font-tech text-xs text-mutedStone w-11 text-right tabular-nums">00:00</span>
+        <input
+          id="stickySeekSlider"
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+          step="0.5"
+          aria-label="Перемотка"
+          class="earth-slider flex-1"
+        />
+        <span id="stickyTotalTime" class="font-tech text-xs text-mutedStone w-11 tabular-nums">01:45</span>
+      </div>
+
+      <div class="flex items-center gap-3 order-2 sm:order-3">
+        <div class="hidden md:flex items-center gap-2">
+          <span class="font-tech text-xs text-mutedStone">ГРОМК.</span>
+          <input id="stickyVolumeSlider" type="range" min="0" max="1" step="0.02" value="0.75" class="earth-slider w-20" aria-label="Громкость">
+        </div>
+        <button
+          id="stickyCloseBtn"
+          type="button"
+          aria-label="Закрыть плеер"
+          class="w-8 h-8 rounded-lg border border-subtleBorder bg-charcoalShell hover:border-terracotta text-xs text-mutedStone hover:text-warmSand transition-colors cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       МОДАЛЬНОЕ ОКНО ВИДЕО / МНОГОДОРОЖЕЧНОГО ТАЙМЛАЙНА
+       ========================================================================== -->
+  <div id="caseModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+    <div class="modal-card w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-subtleBorder bg-charcoalShell shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between px-5 sm:px-7 py-4 bg-charcoalShell/95 backdrop-blur border-b border-subtleBorder">
+        <div class="flex items-center gap-2.5 text-xs font-semibold">
+          <span class="w-2.5 h-2.5 rounded-full bg-terracotta inline-block"></span>
+          <span id="caseModalCategory" class="font-tech uppercase text-terracotta">ВИДЕО</span>
+        </div>
+        <button
+          id="closeCaseModalBtn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-lg border border-subtleBorder bg-cardSurface hover:bg-cardElevated text-xs font-medium text-warmSand transition-colors cursor-pointer"
+        >
+          Закрыть [ESC]
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6">
+        <div id="caseMediaStage" class="w-full aspect-video rounded-xl border border-subtleBorder bg-[#121310] overflow-hidden relative">
+          <!-- Видеоплеер или интерактивный таймлайн с fallback-синтезом -->
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+          <div class="md:col-span-8 space-y-2">
+            <h3 id="caseModalTitle" class="font-heading font-bold text-xl sm:text-2xl text-warmSand"></h3>
+            <p id="caseModalDesc" class="text-sm sm:text-[15px] text-mutedStone leading-relaxed"></p>
+            <p id="caseModalNote" class="text-xs text-sandBtn leading-relaxed pt-1"></p>
+          </div>
+          <div class="md:col-span-4 rounded-xl p-4 border border-subtleBorder bg-cardSurface space-y-2.5">
+            <div class="font-tech text-xs font-semibold uppercase text-sageHover">Файл и дорожки</div>
+            <p id="caseModalDetails" class="font-tech text-xs text-mutedStone leading-relaxed break-all"></p>
+            <div id="caseModalTags" class="flex flex-wrap gap-1.5 pt-1"></div>
+            <div id="caseModalExternalWrap" class="pt-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       TOAST-УВЕДОМЛЕНИЕ
+       ========================================================================== -->
+  <div id="toast" class="fixed bottom-20 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="px-4 py-3 rounded-xl border border-sageAccent bg-cardSurface text-warmSand shadow-xl flex items-center gap-2.5 text-xs sm:text-sm">
+      <span class="w-2 h-2 rounded-full bg-terracotta inline-block"></span>
+      <span id="toastText">Скопировано</span>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: ПОЛНЫЙ МАССИВ WORKS (21 РАБОТА), АУДИОДВИЖОК И ИНТЕРФЕЙС
+       ========================================================================== -->
+  <script>
+    function handlePortraitError(imgEl) {
+      imgEl.classList.add('hidden');
+      const fallback = document.getElementById('portraitFallback');
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    /**
+     * Обновлённый массив из 19 уникальных работ (без дублирования треков):
+     * - 01–03: Объединённые проекты «Аранжировка и сведение» («CinB — Осколки» первый сверху)
+     * - 04–06: Отдельные аранжировки (DNBREMIX, ELECRONIC, INDIE)
+     * - 07–12: Отдельные работы по сведению
+     * - 13–19: Видеоработы (полнометражный дубляж, дубляж, синхронное и закадровое озвучивание)
+     */
+    const WORKS = [
+      // === 01–03: АРАНЖИРОВКА И СВЕДЕНИЕ (ОБЪЕДИНЁННЫЕ РЕЛИЗЫ) ===
+      {
+        id: 'w-01-cinb-oskolki',
+        code: '01',
+        category: 'arrange-mix',
+        categoryLabel: 'Аранжировка и сведение',
+        kind: 'audio',
+        duration: '02:08',
+        durationSec: 128,
+        title: 'CinB — Осколки',
+        studio: 'Аранжировка и сведение · Indie Rock',
+        description: 'Полный цикл продакшна инди-рок трека: энергичная аранжировка с плотной ритм-секцией, гитарными фактурами, выразительными переходами и финальным сведением.',
+        tags: ['Аранжировка и сведение', 'Indie Rock', 'WAV'],
+        synthPreset: 'rock',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: 'media/svedenie/INDIE_ROCK_CinB_oskolki.wav',
+        videoUrl: ''
+      },
+      {
+        id: 'w-02-cinb-vesela',
+        code: '02',
+        category: 'arrange-mix',
+        categoryLabel: 'Аранжировка и сведение',
+        kind: 'audio',
+        duration: '02:02',
+        durationSec: 122,
+        title: 'CinB — Это весёлая песня',
+        studio: 'Аранжировка и сведение · Indie Folk',
+        description: 'Тёплая акустическая инди-фолк аранжировка с синкопированным ритмом, гармоничным балансом инструментов и сведением с акцентом на открытость средних частот и выразительность вокала.',
+        tags: ['Аранжировка и сведение', 'Indie Folk', 'WAV'],
+        synthPreset: 'folk',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: 'media/svedenie/INDIE_CinB_etoveselayapesnya.wav',
+        videoUrl: ''
+      },
+      {
+        id: 'w-03-cinb-sledistocki',
+        code: '03',
+        category: 'arrange-mix',
+        categoryLabel: 'Аранжировка и сведение',
+        kind: 'audio',
+        duration: '01:48',
+        durationSec: 108,
+        title: 'CinB — След из тоски',
+        studio: 'Аранжировка и сведение · Trap',
+        description: 'Современная трэп-аранжировка с глубоким низом, чёткими хай-хэтами и атмосферой, доведённая до финального микса с контролем транзиентов и объёмных эффектов.',
+        tags: ['Аранжировка и сведение', 'Trap', 'MP3'],
+        synthPreset: 'trap',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: 'media/svedenie/TRAP_CinB_sledistocki.mp3',
+        videoUrl: ''
+      },
+
+      // === 04–06: АРАНЖИРОВКИ ===
+      {
+        id: 'w-04-dnbremix',
+        code: '04',
+        category: 'arrangements',
+        categoryLabel: 'Аранжировки',
+        kind: 'audio',
+        duration: '01:45',
+        durationSec: 105,
+        title: 'DNBREMIX — Аранжировка',
+        studio: 'Аранжировка · Drum & Bass',
+        description: 'Динамичная аранжировка в стилистике drum & bass с проработанным ритмическим рисунком и живой электрогитарой.',
+        tags: ['Аранжировка', 'DnB', 'MP3'],
+        synthPreset: 'dnb',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: 'media/arrange/DNBREMIX.mp3',
+        videoUrl: ''
+      },
+      {
+        id: 'w-05-elecronic',
+        code: '05',
+        category: 'arrangements',
+        categoryLabel: 'Аранжировки',
+        kind: 'audio',
+        duration: '02:00',
+        durationSec: 120,
+        title: 'ELECRONIC — Электронная аранжировка',
+        studio: 'Аранжировка · Электроника',
+        description: 'Электронная аранжировка с синтезаторными текстурами и элементами, созданными из сэмпла бочки.',
+        tags: ['Аранжировка', 'Электроника', 'WAV'],
+        synthPreset: 'electronic',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: 'media/arrange/ELECRONIC.wav',
+        videoUrl: ''
+      },
+      {
+        id: 'w-06-indie',
+        code: '06',
+        category: 'arrangements',
+        categoryLabel: 'Аранжировки',
+        kind: 'audio',
+        duration: '01:55',
+        durationSec: 115,
+        title: 'INDIE — Инди-аранжировка',
+        studio: 'Аранжировка · Indie',
+        description: 'Фолк-ориентированная аранжировка с живыми инструментами, в том числе балалайкой и погружающей драматургией.',
+        tags: ['Аранжировка', 'Indie', 'MP3'],
+        synthPreset: 'indie',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: 'media/arrange/INDIE.mp3',
+        videoUrl: ''
+      },
+
+      // === 07–12: СВЕДЕНИЕ ===
+      {
+        id: 'w-07-academic-concert',
+        code: '07',
+        category: 'mixing',
+        categoryLabel: 'Сведение',
+        kind: 'audio',
+        duration: '02:20',
+        durationSec: 140,
+        title: 'ACADEMIC_CONCERT — Волшебное кольцо (Круглик)',
+        studio: 'Сведение · Академический концерт',
+        description: 'Сведение и пространственный баланс академической концертной записи с сохранением естественной динамики.',
+        tags: ['Сведение', 'Академический концерт', 'WAV'],
+        synthPreset: 'academic',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: 'media/svedenie/ACADEMIC_CONCERT_Kruglick_volshebnoe_kolco.wav',
+        videoUrl: ''
+      },
+      {
+        id: 'w-08-dnb-vienskiy',
+        code: '08',
+        category: 'mixing',
+        categoryLabel: 'Сведение',
+        kind: 'audio',
+        duration: '02:05',
+        durationSec: 125,
+        title: 'DNB — Венский / Незаметно чем мы связаны',
+        studio: 'Сведение · Drum & Bass',
+        description: 'Сведение плотного звучания с контролем низких частот, читаемостью деталей и единой динамикой микса.',
+        tags: ['Сведение', 'DnB', 'WAV'],
+        synthPreset: 'dnb',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: 'media/svedenie/DNB_vienskiy_elizametno_chemmasvyasani.wav',
+        videoUrl: ''
+      },
+      {
+        id: 'w-09-folk-1',
+        code: '09',
+        category: 'mixing',
+        categoryLabel: 'Сведение',
+        kind: 'audio',
+        duration: '01:50',
+        durationSec: 110,
+        title: 'FOLK_1 — Сведение',
+        studio: 'Сведение · Folk',
+        description: 'Сведение фолк-трека, создание «кабацкой» эстетики, чистота вокала, акустических инструментов и естественная глубина пространства.',
+        tags: ['Сведение', 'Folk', 'MP3'],
+        synthPreset: 'folk',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: 'media/svedenie/FOLK_1.mp3',
+        videoUrl: ''
+      },
+      {
+        id: 'w-10-folk-2',
+        code: '10',
+        category: 'mixing',
+        categoryLabel: 'Сведение',
+        kind: 'audio',
+        duration: '01:58',
+        durationSec: 118,
+        title: 'FOLK_2 — Сведение',
+        studio: 'Сведение · Folk',
+        description: 'Сведение второго фолк-трека с акцентом на фактуру и артикуляцию.',
+        tags: ['Сведение', 'Folk', 'WAV'],
+        synthPreset: 'folk',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: 'media/svedenie/FOLK_2.wav',
+        videoUrl: ''
+      },
+      {
+        id: 'w-11-folk-ceolnamara',
+        code: '11',
+        category: 'mixing',
+        categoryLabel: 'Сведение',
+        kind: 'audio',
+        duration: '02:30',
+        durationSec: 150,
+        title: 'Ceol na Mara — Little Beggarman (Full)',
+        studio: 'Сведение · Полный микс',
+        description: 'Сведение фолк-композиции с проработкой прозрачности всех партий и динамики.',
+        tags: ['Сведение', 'Ceol na Mara', 'WAV'],
+        synthPreset: 'folk',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: 'media/svedenie/FOLK_CeolnaMara_Little_beggarman_FULL.wav',
+        videoUrl: ''
+      },
+      {
+        id: 'w-12-voc-minus-ksay',
+        code: '12',
+        category: 'mixing',
+        categoryLabel: 'Сведение',
+        kind: 'audio',
+        duration: '02:12',
+        durationSec: 132,
+        title: 'Ksay — Не прощу',
+        studio: 'Сведение · Вокал и минус',
+        description: 'Работа с вокалом и минусовкой, монтаж дублей, динамическая обработка и сведение.',
+        tags: ['Сведение', 'Вокал / Минус', 'WAV'],
+        synthPreset: 'electronic',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: 'media/svedenie/VOC_MINUS_Ksay_neproshu.wav',
+        videoUrl: ''
+      },
+
+      // === 13–19: ДУБЛЯЖ, СИНХРОННОЕ ОЗВУЧИВАНИЕ И ЗАКАДР (ВИДЕОРАБОТЫ) ===
+      {
+        id: 'w-13-dubbing-aang',
+        code: '13',
+        category: 'dubbing',
+        categoryLabel: 'Дубляж, синхрон и закадр',
+        kind: 'video',
+        duration: '02:45',
+        durationSec: 165,
+        title: 'Полнометражный дубляж — The Legend of Aang: The Last Airbender',
+        studio: 'Полнометражный дубляж · SHIZA Project',
+        description: 'Сведение и саунд-продакшн полнометражного дубляжа: обработка реплик, пространственная посадка голосов, баланс диалогов, эффектов и музыкальной дорожки.',
+        details: 'Файл: media/dubbing/The_Legend_of_Aang_The_Last_Airbender.mp4 · Релиз SHIZA Project: t.me/neshizaproject/12421',
+        note: 'Полнометражный релиз от SHIZA Project также доступен по прямой ссылке в Telegram.',
+        tags: ['Полный метр', 'VO', 'SFX', 'M&E'],
+        synthPreset: 'dubbing',
+        externalUrl: 'https://t.me/neshizaproject/12421',
+        externalLabel: 'Смотреть релиз SHIZA Project ↗',
+        audioUrl: '',
+        videoUrl: 'media/dubbing/The_Legend_of_Aang_The_Last_Airbender.mp4'
+      },
+      {
+        id: 'w-14-dubbing-breakingbad',
+        code: '14',
+        category: 'dubbing',
+        categoryLabel: 'Дубляж, синхрон и закадр',
+        kind: 'video',
+        duration: '02:10',
+        durationSec: 130,
+        title: 'Дубляж — Breaking Bad',
+        studio: 'Дубляж · Саунд-дизайн сцены',
+        description: 'Сведение и посадка дубляжа в сцену с учётом актёрской подачи, акустики и баланса с фонограммой.',
+        details: 'Файл: media/dubbing/breakingbad.mp4',
+        note: '',
+        tags: ['VO', 'SFX', 'Music'],
+        synthPreset: 'dubbing',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: '',
+        videoUrl: 'media/dubbing/breakingbad.mp4'
+      },
+      {
+        id: 'w-15-dubbing-hark',
+        code: '15',
+        category: 'dubbing',
+        categoryLabel: 'Дубляж, синхрон и закадр',
+        kind: 'video',
+        duration: '01:55',
+        durationSec: 115,
+        title: 'Дубляж — Hark',
+        studio: 'Дубляж · Сведение реплик',
+        description: 'Монтаж реплик, обработка голосов и сведение звуковой дорожки дубляжа.',
+        details: 'Файл: media/dubbing/Hark.mp4',
+        note: '',
+        tags: ['VO', 'SFX', 'Music'],
+        synthPreset: 'dubbing',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: '',
+        videoUrl: 'media/dubbing/Hark.mp4'
+      },
+      {
+        id: 'w-16-synthron-breakingbad',
+        code: '16',
+        category: 'dubbing',
+        categoryLabel: 'Дубляж, синхрон и закадр',
+        kind: 'video',
+        duration: '01:45',
+        durationSec: 105,
+        title: 'Синхронное озвучивание — Breaking Bad',
+        studio: 'Синхронное озвучивание',
+        description: 'Синхронное озвучивание сцены с точной укладкой по губам, реверберацией и балансом планов.',
+        details: 'Файл: media/synthronnoeozvuchanie/breakingbad.mp4',
+        note: '',
+        tags: ['VO', 'SFX', 'M&E'],
+        synthPreset: 'sync',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: '',
+        videoUrl: 'media/synthronnoeozvuchanie/breakingbad.mp4'
+      },
+      {
+        id: 'w-17-synthron-klause',
+        code: '17',
+        category: 'dubbing',
+        categoryLabel: 'Дубляж, синхрон и закадр',
+        kind: 'video',
+        duration: '02:00',
+        durationSec: 120,
+        title: 'Синхронное озвучивание — Klause',
+        studio: 'Синхронное озвучивание · Анимация',
+        description: 'Работа над синхронным озвучиванием и пространственной посадкой голосов в сцену.',
+        details: 'Файл: media/synthronnoeozvuchanie/klause.mp4',
+        note: '',
+        tags: ['VO', 'Foley', 'Score'],
+        synthPreset: 'sync',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: '',
+        videoUrl: 'media/synthronnoeozvuchanie/klause.mp4'
+      },
+      {
+        id: 'w-18-zakadr-oshinoko',
+        code: '18',
+        category: 'dubbing',
+        categoryLabel: 'Дубляж, синхрон и закадр',
+        kind: 'video',
+        duration: '01:50',
+        durationSec: 110,
+        title: 'Закадровое озвучивание — Oshi no Ko',
+        studio: 'Закадровое озвучивание',
+        description: 'Сведение закадрового озвучивания, чистка и компрессия речи, баланс с музыкой и эффектами.',
+        details: 'Файл: media/zakadr/oshinoko.mp4',
+        note: 'Примечание: если исходник хранится в контейнере .mkv, при необходимости конвертируйте его в .mp4 (H.264/AAC) для стабильного воспроизведения в браузерах.',
+        tags: ['VO', 'Orig', 'Music'],
+        synthPreset: 'voiceover',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: '',
+        videoUrl: 'media/zakadr/oshinoko.mp4'
+      },
+      {
+        id: 'w-19-zakadr-tsugai',
+        code: '19',
+        category: 'dubbing',
+        categoryLabel: 'Дубляж, синхрон и закадр',
+        kind: 'video',
+        duration: '01:48',
+        durationSec: 108,
+        title: 'Закадровое озвучивание — Tsugai',
+        studio: 'Закадровое озвучивание',
+        description: 'Обработка и сведение закадровой озвучки с сохранением читаемости диалогов и атмосферы сцены.',
+        details: 'Файл: media/zakadr/tsugai.mp4',
+        note: '',
+        tags: ['VO', 'SFX', 'Music'],
+        synthPreset: 'voiceover',
+        externalUrl: '',
+        externalLabel: '',
+        audioUrl: '',
+        videoUrl: 'media/zakadr/tsugai.mp4'
+      }
+    ];
+
+    /* ==========================================================================
+       ЗВУКОВАЯ ВОЛНА В ДВУХ ЦВЕТАХ ПАЛИТРЫ (SAGE + TERRACOTTA)
+       ========================================================================== */
+    function renderWaveformHTML(workId, seed) {
+      const barsCount = 46;
+      const splitIndex = Math.floor(barsCount * 0.46);
+      let bars = '';
+      for (let i = 0; i < barsCount; i++) {
+        const envelope = Math.sin((i / barsCount) * Math.PI);
+        const detail = Math.abs(Math.sin(i * 0.68 + seed * 1.3) * Math.cos(i * 0.27 + seed));
+        const heightPct = Math.max(14, Math.min(98, Math.round((0.25 + envelope * 0.75) * detail * 100 + 18)));
+        const colorClass = i < splitIndex ? 'bg-sageAccent' : 'bg-terracotta';
+        bars += `<span class="wave-bar flex-1 rounded-full ${colorClass}" style="height:${heightPct}%"></span>`;
+      }
+      return `
+        <div
+          data-wave="${workId}"
+          onclick="audioEngine.togglePlay('${workId}')"
+          title="Нажмите, чтобы прослушать"
+          class="h-16 sm:h-20 w-full flex items-center gap-[3px] px-1 cursor-pointer select-none my-2"
+        >
+          ${bars}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       АУДИОДВИЖОК: ЛОКАЛЬНЫЙ ФАЙЛ + РЕЗЕРВНЫЙ СИНТЕЗ WEB AUDIO API
+       ========================================================================== */
+    class PortfolioAudioEngine {
+      constructor() {
+        this.audioEl = new Audio();
+        this.ctx = null;
+        this.masterGain = null;
+        this.nodes = [];
+        this.synthInterval = null;
+        this.tickInterval = null;
+
+        this.activeWorkId = null;
+        this.isPlaying = false;
+        this.usingFallbackSynth = false;
+        this.elapsed = 0;
+        this.duration = 100;
+        this.volume = 0.75;
+
+        this.audioEl.addEventListener('ended', () => {
+          this.stop(false);
+        });
+      }
+
+      ensureAudioContext() {
+        if (!this.ctx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContextClass();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.volume;
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      setVolume(val) {
+        this.volume = parseFloat(val);
+        this.audioEl.volume = this.volume;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.04);
+        }
+      }
+
+      seekPercent(percent) {
+        const clamped = Math.max(0, Math.min(100, parseFloat(percent)));
+        this.elapsed = (clamped / 100) * this.duration;
+        if (!this.usingFallbackSynth && !this.audioEl.paused && this.audioEl.duration) {
+          this.audioEl.currentTime = (clamped / 100) * this.audioEl.duration;
+        }
+        this.updateUI();
+      }
+
+      seekWorkByClick(event, workId) {
+        const rect = event.currentTarget.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        if (this.activeWorkId !== workId) {
+          this.togglePlay(workId);
+        }
+        this.seekPercent(ratio * 100);
+      }
+
+      stop(hideSticky = false) {
+        try {
+          this.audioEl.pause();
+        } catch (err) {}
+
+        if (this.synthInterval) {
+          clearInterval(this.synthInterval);
+          this.synthInterval = null;
+        }
+        if (this.tickInterval) {
+          clearInterval(this.tickInterval);
+          this.tickInterval = null;
+        }
+
+        this.nodes.forEach(node => {
+          try {
+            if (typeof node.stop === 'function') node.stop();
+            node.disconnect();
+          } catch (err) {}
+        });
+        this.nodes = [];
+        this.isPlaying = false;
+        this.usingFallbackSynth = false;
+
+        if (hideSticky) {
+          this.activeWorkId = null;
+          this.elapsed = 0;
+          document.getElementById('stickyPlayer').classList.remove('visible');
+        }
+        this.updateUI();
+      }
+
+      togglePlay(workId) {
+        const work = WORKS.find(w => w.id === workId);
+        if (!work) return;
+
+        if (work.kind === 'video') {
+          openCaseModal(workId);
+          return;
+        }
+
+        if (this.isPlaying && this.activeWorkId === workId) {
+          this.stop(false);
+          return;
+        }
+
+        const sameTrack = this.activeWorkId === workId;
+        this.stop(false);
+
+        this.activeWorkId = workId;
+        this.duration = work.durationSec || 105;
+        if (!sameTrack) {
+          this.elapsed = 0;
+        }
+        this.isPlaying = true;
+
+        const sticky = document.getElementById('stickyPlayer');
+        document.getElementById('stickyTitle').textContent = work.title;
+        document.getElementById('stickySubtitle').textContent = work.audioUrl;
+        document.getElementById('stickyTotalTime').textContent = formatSec(this.duration);
+        sticky.classList.add('visible');
+
+        if (work.audioUrl && work.audioUrl.trim() !== '') {
+          this.audioEl.src = work.audioUrl.trim();
+          this.audioEl.volume = this.volume;
+          this.audioEl.currentTime = this.elapsed;
+
+          const playPromise = this.audioEl.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise
+              .then(() => {
+                this.usingFallbackSynth = false;
+                document.getElementById('stickyBadge').textContent = 'ФАЙЛ';
+              })
+              .catch(() => {
+                this.activateFallbackSynth(work.synthPreset);
+              });
+          }
+        } else {
+          this.activateFallbackSynth(work.synthPreset);
+        }
+
+        this.tickInterval = setInterval(() => {
+          if (!this.isPlaying) return;
+          if (!this.usingFallbackSynth && !this.audioEl.paused && !Number.isNaN(this.audioEl.duration) && this.audioEl.duration > 0) {
+            this.elapsed = this.audioEl.currentTime;
+            this.duration = Math.floor(this.audioEl.duration);
+            document.getElementById('stickyTotalTime').textContent = formatSec(this.duration);
+          } else {
+            this.elapsed += 0.25;
+            if (this.elapsed >= this.duration) {
+              this.elapsed = 0;
+              this.stop(false);
+              return;
+            }
+          }
+          this.updateUI();
+        }, 250);
+
+        this.updateUI();
+      }
+
+      activateFallbackSynth(preset) {
+        this.usingFallbackSynth = true;
+        document.getElementById('stickyBadge').textContent = 'СИНТЕЗ';
+        this.startProceduralDemo(preset);
+      }
+
+      startProceduralDemo(preset) {
+        try {
+          this.ensureAudioContext();
+          const now = this.ctx.currentTime;
+
+          const rootFreq = preset === 'dnb' ? 110.00
+            : preset === 'trap' ? 82.41
+            : preset === 'folk' ? 146.83
+            : preset === 'rock' ? 123.47
+            : preset === 'academic' ? 130.81
+            : 138.59;
+
+          const oscA = this.ctx.createOscillator();
+          const oscB = this.ctx.createOscillator();
+          const lowpass = this.ctx.createBiquadFilter();
+          const padGain = this.ctx.createGain();
+
+          oscA.type = 'sine';
+          oscB.type = 'triangle';
+          oscA.frequency.setValueAtTime(rootFreq, now);
+          oscB.frequency.setValueAtTime(rootFreq * 1.5, now);
+
+          lowpass.type = 'lowpass';
+          lowpass.frequency.setValueAtTime(520, now);
+
+          padGain.gain.setValueAtTime(0.001, now);
+          padGain.gain.exponentialRampToValueAtTime(0.11, now + 0.7);
+
+          oscA.connect(lowpass);
+          oscB.connect(lowpass);
+          lowpass.connect(padGain);
+          padGain.connect(this.masterGain);
+
+          oscA.start(now);
+          oscB.start(now);
+          this.nodes.push(oscA, oscB, lowpass, padGain);
+
+          const scale = preset === 'folk' || preset === 'academic'
+            ? [293.66, 329.63, 392.00, 440.00, 587.33]
+            : [220.00, 261.63, 329.63, 392.00, 493.88];
+
+          const stepMs = (preset === 'dnb' || preset === 'trap') ? 540 : 760;
+
+          const triggerNote = () => {
+            if (!this.isPlaying || !this.ctx || !this.usingFallbackSynth) return;
+            const t = this.ctx.currentTime;
+            const freq = scale[Math.floor(Math.random() * scale.length)];
+            const voice = this.ctx.createOscillator();
+            const env = this.ctx.createGain();
+            const filter = this.ctx.createBiquadFilter();
+
+            voice.type = (preset === 'dnb' || preset === 'rock') ? 'triangle' : 'sine';
+            voice.frequency.setValueAtTime(freq, t);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(980, t);
+
+            const dur = 0.75;
+            env.gain.setValueAtTime(0.001, t);
+            env.gain.linearRampToValueAtTime(0.12, t + 0.025);
+            env.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+
+            voice.connect(filter);
+            filter.connect(env);
+            env.connect(this.masterGain);
+
+            voice.start(t);
+            voice.stop(t + dur + 0.04);
+          };
+
+          triggerNote();
+          this.synthInterval = setInterval(triggerNote, stepMs);
+        } catch (err) {}
+      }
+
+      updateUI() {
+        document.querySelectorAll('[data-play-btn]').forEach(btn => {
+          const id = btn.getAttribute('data-play-btn');
+          const playing = this.isPlaying && this.activeWorkId === id;
+          const label = btn.querySelector('.btn-label');
+          if (label) {
+            label.textContent = playing ? 'PAUSE ❚❚' : 'PLAY ▶';
+          }
+        });
+
+        document.querySelectorAll('[data-wave]').forEach(wave => {
+          const id = wave.getAttribute('data-wave');
+          const playing = this.isPlaying && this.activeWorkId === id;
+          wave.classList.toggle('is-playing', playing);
+        });
+
+        const pct = this.duration > 0 ? Math.min(100, (this.elapsed / this.duration) * 100) : 0;
+
+        // Живая реакция карточки на воспроизведение
+        document.querySelectorAll('[data-work-card]').forEach(card => {
+          const id = card.getAttribute('data-work-card');
+          const isCurrent = this.activeWorkId === id;
+          const playing = this.isPlaying && isCurrent;
+          card.classList.toggle('is-active-track', playing);
+
+          const liveBadge = card.querySelector('[data-live-badge]');
+          if (liveBadge) {
+            liveBadge.classList.toggle('hidden', !playing);
+            liveBadge.classList.toggle('inline-flex', playing);
+          }
+
+          const progressFill = card.querySelector('[data-card-progress]');
+          if (progressFill) {
+            progressFill.style.width = isCurrent ? `${pct}%` : '0%';
+          }
+        });
+
+        document.getElementById('stickyPlayIcon').textContent = this.isPlaying ? '❚❚' : '▶';
+        document.getElementById('stickyCurrentTime').textContent = formatSec(this.elapsed);
+        document.getElementById('stickySeekSlider').value = pct;
+      }
+    }
+
+    const audioEngine = new PortfolioAudioEngine();
+
+    function formatSec(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const r = String(s % 60).padStart(2, '0');
+      return `${m}:${r}`;
+    }
+
+    /* ==========================================================================
+       ФИЛЬТРАЦИЯ И ОТРИСОВКА 21 КАРТОЧКИ
+       ========================================================================== */
+    let currentFilter = 'all';
+
+    function renderFilterButtons() {
+      const counts = {
+        all: WORKS.length,
+        arrangeMix: WORKS.filter(w => w.category === 'arrange-mix').length,
+        arrangements: WORKS.filter(w => w.category === 'arrangements').length,
+        mixing: WORKS.filter(w => w.category === 'mixing').length,
+        dubbing: WORKS.filter(w => w.category === 'dubbing').length,
+      };
+
+      const filters = [
+        { key: 'all', label: `Все работы (${counts.all})` },
+        { key: 'arrange-mix', label: `Аранжировка и сведение (${counts.arrangeMix})` },
+        { key: 'arrangements', label: `Аранжировки (${counts.arrangements})` },
+        { key: 'mixing', label: `Сведение (${counts.mixing})` },
+        { key: 'dubbing', label: `Дубляж, синхрон и закадр (${counts.dubbing})` },
+      ];
+
+      document.getElementById('worksFilterBar').innerHTML = filters.map(f => {
+        const active = currentFilter === f.key;
+        return `
+          <button
+            type="button"
+            onclick="selectFilter('${f.key}')"
+            class="tactile-btn px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold border cursor-pointer ${
+              active
+                ? 'border-terracotta bg-terracotta text-warmSand'
+                : 'border-subtleBorder bg-cardSurface text-mutedStone hover:text-warmSand hover:border-sageAccent'
+            }"
+          >
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectFilter(key) {
+      currentFilter = key;
+      renderFilterButtons();
+      renderWorksCards();
+    }
+
+    function renderWorksCards() {
+      const items = currentFilter === 'all'
+        ? WORKS
+        : WORKS.filter(w => w.category === currentFilter);
+
+      const grid = document.getElementById('worksGrid');
+      grid.innerHTML = items.map((work, idx) => {
+        const isVideo = work.kind === 'video';
+
+        if (!isVideo) {
+          return `
+            <article
+              data-work-card="${work.id}"
+              class="tactile-card reveal-on-scroll rounded-2xl p-6 bg-gradient-to-br from-[#2b2d26] to-[#21231d] border border-subtleBorder hover:border-sageAccent flex flex-col justify-between gap-4 shadow-md"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2 text-xs font-tech mb-1 flex-wrap">
+                      <span class="text-terracotta font-semibold">${work.code}</span>
+                      <span class="text-mutedStone">/</span>
+                      <span class="text-sageHover uppercase">${work.categoryLabel}</span>
+                      <span
+                        data-live-badge
+                        class="hidden items-center gap-1.5 px-2 py-0.5 rounded-full bg-terracotta/20 text-terracotta text-[10px] font-semibold uppercase tracking-wider"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-terracotta animate-ping"></span>
+                        Играет
+                      </span>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg sm:text-xl text-warmSand leading-snug">
+                      ${work.title}
+                    </h3>
+                    <p class="text-xs text-mutedStone mt-0.5">${work.studio}</p>
+                  </div>
+                  <span class="font-tech text-xs text-mutedStone shrink-0">${work.duration}</span>
+                </div>
+
+                ${renderWaveformHTML(work.id, idx + 1)}
+
+                <!-- Встроенная интерактивная полоса прогресса -->
+                <div
+                  onclick="audioEngine.seekWorkByClick(event, '${work.id}')"
+                  title="Нажмите для перемотки"
+                  class="w-full h-1.5 rounded-full bg-charcoalShell overflow-hidden cursor-pointer mb-2"
+                >
+                  <div
+                    data-card-progress
+                    class="h-full bg-gradient-to-r from-sageAccent to-terracotta transition-all duration-150"
+                    style="width: 0%"
+                  ></div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-mutedStone pt-0.5">
+                  <span class="font-tech truncate max-w-[78%]" title="${work.audioUrl}">${work.audioUrl}</span>
+                  <span class="font-tech tabular-nums text-warmSand/80">${work.duration}</span>
+                </div>
+
+                <p class="text-sm text-mutedStone leading-relaxed mt-3">
+                  ${work.description}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-subtleBorder flex items-center justify-between gap-3 flex-wrap">
+                <button
+                  type="button"
+                  data-play-btn="${work.id}"
+                  onclick="audioEngine.togglePlay('${work.id}')"
+                  class="tactile-btn px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaHover text-warmSand text-xs sm:text-sm font-bold tracking-wide cursor-pointer"
+                >
+                  <span class="btn-label">PLAY ▶</span>
+                </button>
+
+                <div class="flex flex-wrap gap-1.5">
+                  ${work.tags.map(tag => `
+                    <span class="font-tech px-2.5 py-1 rounded-lg bg-charcoalShell/90 border border-subtleBorder text-[11px] text-mutedStone">${tag}</span>
+                  `).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        // Карточка видеоработы (Дубляж, синхронное озвучивание и закадр)
+        return `
+          <article class="tactile-card reveal-on-scroll rounded-2xl p-6 bg-cardSurface border border-subtleBorder hover:border-sageAccent flex flex-col justify-between gap-4 shadow-md">
+            <div>
+              <div
+                onclick="openCaseModal('${work.id}')"
+                class="relative w-full aspect-video rounded-xl overflow-hidden border border-subtleBorder bg-gradient-to-br from-[#343328] via-[#242620] to-[#191a16] mb-4 cursor-pointer group"
+              >
+                <div class="absolute inset-0 p-4 flex flex-col justify-between opacity-80">
+                  <div class="flex items-center justify-between font-tech text-[11px] uppercase tracking-wider text-mutedStone">
+                    <span>${work.code} // ${work.categoryLabel}</span>
+                    <span>${work.duration}</span>
+                  </div>
+                  <div class="space-y-2 my-auto">
+                    <div class="h-2 w-3/4 rounded-full bg-terracotta/50"></div>
+                    <div class="h-2 w-5/6 rounded-full bg-sageAccent/55"></div>
+                    <div class="h-2 w-2/3 rounded-full bg-sandBtn/35"></div>
+                  </div>
+                  <div class="font-tech text-[11px] text-mutedStone truncate">
+                    ${work.videoUrl}
+                  </div>
+                </div>
+
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-colors flex items-center justify-center">
+                  <div class="w-14 h-14 rounded-full bg-sandBtn group-hover:scale-105 transition-transform flex items-center justify-center shadow-lg">
+                    <span class="text-charcoalShell text-lg font-bold ml-0.5">▶</span>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="font-heading font-bold text-lg sm:text-xl text-warmSand leading-snug">
+                ${work.title}
+              </h3>
+              <p class="text-xs text-mutedStone mt-0.5">${work.studio}</p>
+
+              <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start pt-3 border-t border-subtleBorder">
+                <div class="sm:col-span-4 space-y-1 font-tech text-xs text-mutedStone">
+                  ${work.tags.map(track => `
+                    <div class="flex items-center justify-between pr-2">
+                      <span>${track}</span>
+                      <span class="text-terracotta">▶❚❚</span>
+                    </div>
+                  `).join('')}
+                </div>
+                <p class="sm:col-span-8 text-xs sm:text-sm text-mutedStone leading-relaxed">
+                  ${work.description}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-subtleBorder flex items-center justify-between gap-2.5 flex-wrap">
+              <button
+                type="button"
+                onclick="openCaseModal('${work.id}')"
+                class="tactile-btn px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaHover text-warmSand text-xs sm:text-sm font-bold tracking-wide cursor-pointer"
+              >
+                PLAY ▶
+              </button>
+
+              <button
+                type="button"
+                onclick="openCaseModal('${work.id}')"
+                class="tactile-btn px-5 py-2.5 rounded-xl bg-sageAccent hover:bg-sageHover text-warmSand text-xs sm:text-sm font-semibold cursor-pointer"
+              >
+                Смотреть видео
+              </button>
+
+              ${work.externalUrl ? `
+                <a
+                  href="${work.externalUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs text-sandBtn hover:underline ml-auto"
+                >
+                  ${work.externalLabel}
+                </a>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      observeScrollReveals();
+      audioEngine.updateUI();
+    }
+
+    /* ==========================================================================
+       МОДАЛЬНОЕ ОКНО ДЛЯ ВИДЕОРАБОТ (С FALLBACK НА ТАЙМЛАЙН И СИНТЕЗ)
+       ========================================================================== */
+    const caseModal = document.getElementById('caseModal');
+    let sceneTimer = null;
+
+    function openCaseModal(workId) {
+      const work = WORKS.find(w => w.id === workId);
+      if (!work) return;
+
+      audioEngine.stop(false);
+
+      document.getElementById('caseModalCategory').textContent = `${work.code} // ${work.categoryLabel}`;
+      document.getElementById('caseModalTitle').textContent = work.title;
+      document.getElementById('caseModalDesc').textContent = work.description;
+      document.getElementById('caseModalNote').textContent = work.note || '';
+      document.getElementById('caseModalDetails').textContent = work.details;
+      document.getElementById('caseModalTags').innerHTML = work.tags.map(t => `
+        <span class="font-tech px-2 py-0.5 rounded-md bg-charcoalShell border border-subtleBorder text-xs text-mutedStone">${t}</span>
+      `).join('');
+
+      const extWrap = document.getElementById('caseModalExternalWrap');
+      if (work.externalUrl) {
+        extWrap.innerHTML = `
+          <a
+            href="${work.externalUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full justify-center px-3.5 py-2 rounded-xl bg-sageAccent hover:bg-sageHover text-warmSand text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+          >
+            <span>${work.externalLabel || 'Открыть ссылку ↗'}</span>
+          </a>
+        `;
+      } else {
+        extWrap.innerHTML = '';
+      }
+
+      const stage = document.getElementById('caseMediaStage');
+      stage.innerHTML = `
+        <video
+          id="modalVideoEl"
+          src="${work.videoUrl}"
+          controls
+          autoplay
+          playsinline
+          class="w-full h-full object-contain bg-black"
+        ></video>
+      `;
+
+      const videoEl = document.getElementById('modalVideoEl');
+      videoEl.addEventListener('error', () => {
+        renderTimelineFallbackInStage(work);
+      });
+
+      const playAttempt = videoEl.play();
+      if (playAttempt && typeof playAttempt.catch === 'function') {
+        playAttempt.catch(() => {});
+      }
+
+      caseModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderTimelineFallbackInStage(work) {
+      const stage = document.getElementById('caseMediaStage');
+      stage.innerHTML = `
+        <div class="w-full h-full flex flex-col justify-between p-4 sm:p-6 bg-gradient-to-b from-[#242620] to-[#161714] select-none">
+          <div class="flex items-center justify-between text-xs text-mutedStone gap-2 flex-wrap">
+            <span class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-terracotta inline-block"></span>
+              <span>Файл <code class="font-tech text-warmSand">${work.videoUrl}</code> пока не найден — активен многодорожечный таймлайн</span>
+            </span>
+            <span id="sceneTimecode" class="font-tech text-warmSand font-semibold">00:00:00</span>
+          </div>
+
+          <div class="my-auto space-y-2.5 py-2">
+            <div class="flex items-center gap-3">
+              <span class="font-tech text-xs w-28 text-terracotta font-semibold shrink-0">VOICE / DUB</span>
+              <div id="barsVoice" class="flex-1 h-7 rounded-lg bg-charcoalShell border border-subtleBorder px-2 flex items-center gap-1 overflow-hidden"></div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-tech text-xs w-28 text-sageHover font-semibold shrink-0">SFX / FOLEY</span>
+              <div id="barsSfx" class="flex-1 h-7 rounded-lg bg-charcoalShell border border-subtleBorder px-2 flex items-center gap-1 overflow-hidden"></div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-tech text-xs w-28 text-sandBtn font-semibold shrink-0">M&amp;E / SCORE</span>
+              <div id="barsScore" class="flex-1 h-7 rounded-lg bg-charcoalShell border border-subtleBorder px-2 flex items-center gap-1 overflow-hidden"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-subtleBorder">
+            <button
+              type="button"
+              id="sceneAudioBtn"
+              onclick="toggleSceneAudio('${work.id}')"
+              class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracottaHover text-warmSand text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              <span>▶</span>
+              <span>Включить звуковое превью сцены</span>
+            </button>
+            ${work.externalUrl ? `
+              <a
+                href="${work.externalUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs text-sandBtn hover:underline"
+              >
+                ${work.externalLabel}
+              </a>
+            ` : ''}
+          </div>
+        </div>
+      `;
+      runSceneBarsAnimation();
+    }
+
+    function toggleSceneAudio(workId) {
+      const work = WORKS.find(w => w.id === workId);
+      if (!work) return;
+      if (audioEngine.isPlaying) {
+        audioEngine.stop(false);
+      } else {
+        audioEngine.activateFallbackSynth(work.synthPreset);
+        audioEngine.isPlaying = true;
+      }
+      const btn = document.getElementById('sceneAudioBtn');
+      if (btn) {
+        btn.innerHTML = audioEngine.isPlaying
+          ? '<span>❚❚</span><span>Пауза превью</span>'
+          : '<span>▶</span><span>Включить звуковое превью сцены</span>';
+      }
+    }
+
+    function runSceneBarsAnimation() {
+      const configs = [
+        { id: 'barsVoice', color: 'bg-terracotta', phase: 0.4 },
+        { id: 'barsSfx', color: 'bg-sageAccent', phase: 1.6 },
+        { id: 'barsScore', color: 'bg-sandBtn', phase: 2.8 }
+      ];
+
+      configs.forEach(cfg => {
+        const el = document.getElementById(cfg.id);
+        if (!el) return;
+        el.innerHTML = Array.from({ length: 34 }, (_, i) => {
+          const h = 24 + Math.round(Math.abs(Math.sin(i * 0.55 + cfg.phase)) * 70);
+          return `<span class="flex-1 rounded-full ${cfg.color} opacity-85 transition-all duration-100" style="height:${h}%"></span>`;
+        }).join('');
+      });
+
+      if (sceneTimer) clearInterval(sceneTimer);
+      let tick = 0;
+      sceneTimer = setInterval(() => {
+        tick++;
+        const tc = document.getElementById('sceneTimecode');
+        if (!tc) {
+          clearInterval(sceneTimer);
+          return;
+        }
+        const total = Math.floor(tick / 10);
+        const mm = String(Math.floor(total / 60)).padStart(2, '0');
+        const ss = String(total % 60).padStart(2, '0');
+        const ff = String((tick * 2) % 24).padStart(2, '0');
+        tc.textContent = `${mm}:${ss}:${ff}`;
+
+        if (audioEngine.isPlaying && audioEngine.usingFallbackSynth) {
+          configs.forEach(cfg => {
+            const el = document.getElementById(cfg.id);
+            if (!el) return;
+            Array.from(el.children).forEach((bar, idx) => {
+              const h = 20 + Math.round(Math.abs(Math.sin((idx + tick * 0.45) * 0.55 + cfg.phase)) * 78);
+              bar.style.height = `${h}%`;
+            });
+          });
+        }
+      }, 100);
+    }
+
+    function closeCaseModal() {
+      caseModal.classList.remove('open');
+      document.body.style.overflow = '';
+      if (sceneTimer) {
+        clearInterval(sceneTimer);
+        sceneTimer = null;
+      }
+      document.getElementById('caseMediaStage').innerHTML = '';
+      audioEngine.stop(false);
+    }
+
+    document.getElementById('closeCaseModalBtn').addEventListener('click', closeCaseModal);
+    caseModal.addEventListener('click', (e) => {
+      if (e.target === caseModal) closeCaseModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && caseModal.classList.contains('open')) {
+        closeCaseModal();
+      }
+    });
+
+    /* ==========================================================================
+       ОБРАБОТЧИКИ НИЖНЕГО МИНИ-ПЛЕЕРА
+       ========================================================================== */
+    document.getElementById('stickyPlayBtn').addEventListener('click', () => {
+      if (audioEngine.activeWorkId) {
+        audioEngine.togglePlay(audioEngine.activeWorkId);
+      }
+    });
+    document.getElementById('stickySeekSlider').addEventListener('input', (e) => {
+      audioEngine.seekPercent(e.target.value);
+    });
+    document.getElementById('stickyVolumeSlider').addEventListener('input', (e) => {
+      audioEngine.setVolume(e.target.value);
+    });
+    document.getElementById('stickyCloseBtn').addEventListener('click', () => {
+      audioEngine.stop(true);
+    });
+
+    /* ==========================================================================
+       КОПИРОВАНИЕ КОНТАКТОВ В БУФЕР ОБМЕНА + TOAST
+       ========================================================================== */
+    let toastTimeout = null;
+
+    function copyToClipboard(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${message}: ${text}`);
+      } catch (err) {
+        showToast(text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = text;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2800);
+    }
+
+    /* ==========================================================================
+       ПЛАВНОЕ ПОЯВЛЕНИЕ БЛОКОВ И КАРТОЧЕК ПРИ СКРОЛЛЕ
+       ========================================================================== */
+    let revealObserver = null;
+
+    function observeScrollReveals() {
+      const elements = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+              entry.target.style.transitionDelay = `${Math.min(index * 45, 220)}ms`;
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+      }
+
+      elements.forEach(el => {
+        if (!el.classList.contains('is-visible')) {
+          revealObserver.observe(el);
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFilterButtons();
+      renderWorksCards();
+      observeScrollReveals();
+    });
+  </script>
+</body>
+</html>
